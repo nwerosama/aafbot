@@ -12,7 +12,6 @@ pub use interaction::{
 
 use {
   asahi::Probe,
-  extract_map::ExtractMap,
   poise::serenity_prelude::{
     ConnectionStage,
     Context,
@@ -57,21 +56,9 @@ impl EventHandler for DiscordEvents {
   ) -> Option<Box<Event>> {
     // filter unimportant events out as i do not do anything with it to reduce
     // memory footprint as much as possible.
-    match &mut *event {
-      Event::MessageUpdate(_) => return None,
-      Event::GuildCreate(evt) => {
-        evt.guild.emojis = ExtractMap::new();
-        evt.guild.stickers = ExtractMap::new();
-      },
-      Event::GuildUpdate(evt) => {
-        evt.guild.emojis = ExtractMap::new();
-        evt.guild.stickers = ExtractMap::new();
-      },
-      Event::GuildEmojisUpdate(evt) => evt.emojis = ExtractMap::new(),
-      Event::GuildStickersUpdate(evt) => evt.stickers = ExtractMap::new(),
-      _ => ()
+    if let Event::MessageUpdate(_) = &mut *event {
+      return None
     }
-
     Some(event)
   }
 }
