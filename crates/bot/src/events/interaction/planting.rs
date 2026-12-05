@@ -113,6 +113,7 @@ fn planting_components(ctx: &'_ Context) -> CreateComponent<'_> {
           CreateSelectMenuOption::new("Select this to view again", "equipment-noop").default_selection(true),
           CreateSelectMenuOption::new("Silage 22", "equipment-silage22").emoji(fs22.clone()),
           CreateSelectMenuOption::new("Grain 22", "equipment-grain22").emoji(fs22.clone()),
+          CreateSelectMenuOption::new("Animals 22", "equipment-animals22").emoji(fs22.clone()),
           CreateSelectMenuOption::new("Silage 25", "equipment-silage25").emoji(fs25.clone()),
           CreateSelectMenuOption::new("Grain 25", "equipment-grain25").emoji(fs25.clone()),
           CreateSelectMenuOption::new("Animals 25", "equipment-animals25").emoji(fs25),
