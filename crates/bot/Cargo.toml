@@ -6,12 +6,12 @@ edition = "2024"
 [dependencies]
 aaf_shared = { workspace = true }
 asahi = { workspace = true }
-bytes = "1.12.1"
+bytes = "1.12.2"
 farmsim = { workspace = true }
 futures = "0.3.34"
 http-body-util = "0.1.5"
-hyper = "1.12.0"
-pin-project-lite = "0.2.17"
+hyper = "1.13.0"
+pin-project-lite = "0.2.19"
 poise = { git = "https://github.com/serenity-rs/poise", branch = "serenity-next" }
 reqwest = { version = "0.13.5", default-features = false, features = ["native-tls-vendored"] }
 serde = { workspace = true }
