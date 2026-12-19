@@ -5,10 +5,7 @@ use {
     AsahiResult,
     error
   },
-  bytes::{
-    Buf,
-    Bytes
-  },
+  bytes::Bytes,
   farmsim::DssData,
   http_body_util::{
     BodyExt,
@@ -90,8 +87,9 @@ async fn http_codes(
 ) -> AsahiResult<DataKind> {
   match res.status().as_u16() {
     200 => {
-      let body = res.collect().await?.aggregate();
-      Ok(DataKind::Dss(serde_json::from_reader(body.reader())?))
+      let body = res.collect().await?.to_bytes();
+      let data = std::str::from_utf8(&body).map_err(|e| AsahiError::Network(format!("invalid utf-8 response: {e}").into()))?;
+      Ok(DataKind::Dss(DssData::from_json(data)?))
     },
     204 => Err(AsahiError::Network(Cow::Borrowed("Received data was empty (204 No Content)"))),
     401 => {

@@ -1,4 +1,4 @@
-FROM ghcr.io/void-linux/void-glibc-busybox:latest@sha256:03ee2c5b96a4ebde760986fbf5a30a6881821afe3caecfec0b649b2334fd54f9
+FROM ghcr.io/void-linux/void-glibc-busybox:latest@sha256:f41b38286fc733130752aa79c7c0bef784f306624ced9fdac662dc2de14d84ad
 LABEL org.opencontainers.image.source="https://github.com/nwerosama/aafbot"
 ENV RUST_LOG=debug
 RUN xbps-install -Syu libgcc
